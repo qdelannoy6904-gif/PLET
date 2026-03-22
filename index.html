@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parti de l'Équité Territoriale — PET</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Barlow+Condensed:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bleu:#002395;
+  --rouge:#ED2939;
+  --or:#C9A84C;
+  --blanc:#FFFFFF;
+  --noir:#080c18;
+  --gris:#f2f3f6;
+  --texte:#12172a;
+}
+
+html{scroll-behavior:smooth}
+
+body{
+  font-family:'Barlow Condensed',sans-serif;
+  background:var(--noir);
+  color:white;
+  overflow-x:hidden;
+}
+
+/* ── NAVBAR ── */
+nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  background:rgba(8,12,24,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 40px;
+  height:60px;
+}
+.nav-logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.nav-embleme{
+  width:32px;height:32px;
+  background:var(--bleu);
+  clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:11px;color:white;letter-spacing:0.05em;
+}
+.nav-nom{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:16px;letter-spacing:0.18em;color:white;
+}
+.nav-links{
+  display:flex;gap:32px;list-style:none;
+}
+.nav-links a{
+  color:rgba(255,255,255,0.65);
+  text-decoration:none;
+  font-size:13px;letter-spacing:0.1em;
+  text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--or);}
+.nav-cta{
+  background:var(--rouge);
+  color:white!important;
+  padding:8px 18px!important;
+  font-weight:700!important;
+  transition:background 0.2s!important;
+}
+.nav-cta:hover{background:#c41f2e!important;}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+  padding:80px 40px 60px;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 70% 50%, rgba(0,35,149,0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(237,41,57,0.2) 0%, transparent 60%);
+}
+.hero-pattern{
+  position:absolute;inset:0;
+  background:repeating-linear-gradient(-55deg,transparent,transparent 30px,rgba(255,255,255,0.015) 30px,rgba(255,255,255,0.015) 31px);
+}
+/* Tricolore vertical */
+.triband-hero{
+  position:absolute;left:0;top:0;bottom:0;
+  width:6px;display:flex;flex-direction:column;
+}
+.triband-hero span{flex:1;}
+.triband-hero .b{background:var(--bleu);}
+.triband-hero .w{background:white;}
+.triband-hero .r{background:var(--rouge);}
+
+.hero-content{
+  position:relative;z-index:2;
+  max-width:680px;
+  padding-left:30px;
+}
+.hero-tag{
+  display:inline-block;
+  background:rgba(237,41,57,0.15);
+  border:1px solid rgba(237,41,57,0.4);
+  color:var(--rouge);
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  padding:5px 14px;margin-bottom:24px;
+  animation:fadeUp 0.6s ease both;
+}
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(56px,8vw,100px);
+  line-height:0.88;
+  letter-spacing:1px;
+  margin-bottom:24px;
+  animation:fadeUp 0.7s ease 0.1s both;
+}
+.hero h1 .rouge{color:var(--rouge);}
+.hero h1 .or{color:var(--or);}
+
+.hero-sous{
+  font-family:'Crimson Pro',serif;
+  font-size:18px;
+  font-style:italic;
+  color:rgba(255,255,255,0.75);
+  line-height:1.6;
+  max-width:520px;
+  margin-bottom:36px;
+  border-left:3px solid var(--or);
+  padding-left:16px;
+  animation:fadeUp 0.7s ease 0.2s both;
+}
+.hero-stats{
+  display:flex;gap:36px;flex-wrap:wrap;
+  margin-bottom:40px;
+  animation:fadeUp 0.7s ease 0.3s both;
+}
+.hero-stat{}
+.hero-stat .chiffre{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:44px;line-height:1;
+  color:var(--rouge);
+}
+.hero-stat .chiffre.bleu{color:var(--bleu);}
+.hero-stat .chiffre.or{color:var(--or);}
+.hero-stat .label{
+  font-size:12px;color:rgba(255,255,255,0.55);
+  letter-spacing:0.08em;line-height:1.3;
+  max-width:120px;
+}
+.hero-btns{
+  display:flex;gap:14px;flex-wrap:wrap;
+  animation:fadeUp 0.7s ease 0.4s both;
+}
+.btn{
+  display:inline-block;
+  padding:13px 28px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:15px;letter-spacing:0.12em;
+  text-decoration:none;
+  transition:all 0.2s;
+  cursor:pointer;border:none;
+}
+.btn-primary{background:var(--rouge);color:white;}
+.btn-primary:hover{background:#c41f2e;transform:translateY(-2px);}
+.btn-secondary{
+  background:transparent;
+  color:white;
+  border:1px solid rgba(255,255,255,0.3);
+}
+.btn-secondary:hover{border-color:var(--or);color:var(--or);}
+
+/* ── SECTION GÉNÉRIQUE ── */
+section{padding:80px 40px;}
+.section-label{
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--rouge);margin-bottom:12px;
+  display:flex;align-items:center;gap:10px;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--rouge);}
+.section-title{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(36px,5vw,56px);
+  line-height:1;letter-spacing:0.5px;
+  margin-bottom:16px;
+}
+.section-sub{
+  font-family:'Crimson Pro',serif;
+  font-size:16px;font-style:italic;
+  color:rgba(255,255,255,0.6);
+  max-width:560px;line-height:1.6;
+  margin-bottom:48px;
+}
+
+/* ── CONSTATS ── */
+#constats{background:var(--noir);}
+.constats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:20px;
+}
+.constat-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:28px 24px;
+  position:relative;
+  overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s;
+  cursor:default;
+}
+.constat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;
+  height:3px;
+}
+.constat-card.rouge::before{background:var(--rouge);}
+.constat-card.bleu::before{background:var(--bleu);}
+.constat-card.or::before{background:var(--or);}
+.constat-card.vert::before{background:#2ecc71;}
+.constat-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,0.18);}
+
+.card-icon{font-size:28px;margin-bottom:14px;}
+.card-titre{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:0.06em;
+  margin-bottom:10px;
+}
+.card-texte{
+  font-family:'Crimson Pro',serif;
+  font-size:14px;color:rgba(255,255,255,0.68);
+  line-height:1.6;
+}
+.card-stat{
+  display:inline-block;
+  margin-top:12px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;color:var(--rouge);
+}
+.card-stat.bleu{color:var(--bleu);}
+.card-stat.or{color:var(--or);}
+
+/* ── PILIERS / MESURES ── */
+#mesures{
+  background:linear-gradient(180deg,rgba(0,35,149,0.08) 0%,transparent 100%);
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.piliers-tabs{
+  display:flex;gap:4px;margin-bottom:40px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  overflow-x:auto;
+}
+.tab{
+  padding:14px 28px;
+  font-family:'Bebas Neue',sans-serif;
+  font-size:16px;letter-spacing:0.1em;
+  color:rgba(255,255,255,0.45);
+  cursor:pointer;
+  border-bottom:3px solid transparent;
+  transition:all 0.2s;
+  white-space:nowrap;
+  user-select:none;
+}
+.tab:hover{color:rgba(255,255,255,0.8);}
+.tab.active{color:white;border-bottom-color:var(--or);}
+
+.pilier-content{display:none;}
+.pilier-content.active{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+
+@media(max-width:768px){
+  .pilier-content.active{grid-template-columns:1fr;}
+}
+
+.pilier-numero{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:120px;line-height:1;
+  color:rgba(255,255,255,0.04);
+  margin-bottom:-20px;
+}
+.pilier-tag{
+  display:inline-block;
+  background:rgba(237,41,57,0.15);
+  border:1px solid rgba(237,41,57,0.3);
+  color:var(--rouge);
+  font-size:10px;letter-spacing:0.2em;text-transform:uppercase;
+  padding:4px 12px;margin-bottom:16px;
+}
+.pilier-titre{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(32px,4vw,48px);
+  line-height:1;letter-spacing:0.5px;
+  margin-bottom:20px;
+}
+.pilier-titre span{color:var(--or);}
+.pilier-desc{
+  font-family:'Crimson Pro',serif;
+  font-size:16px;color:rgba(255,255,255,0.75);
+  line-height:1.7;margin-bottom:28px;
+}
+.pilier-citation{
+  border-left:3px solid var(--or);
+  padding:12px 18px;
+  background:rgba(201,168,76,0.07);
+  font-family:'Crimson Pro',serif;
+  font-size:14px;
+  font-style:italic;
+  color:rgba(255,255,255,0.65);
+  line-height:1.6;
+  margin-bottom:28px;
+}
+
+.sous-mesures{display:flex;flex-direction:column;gap:16px;}
+.sous-mesure{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  border-left:3px solid var(--bleu);
+  padding:16px 20px;
+  transition:border-color 0.2s;
+}
+.sous-mesure:hover{border-left-color:var(--or);}
+.sous-mesure-titre{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:14px;letter-spacing:0.08em;
+  color:var(--or);margin-bottom:6px;
+}
+.sous-mesure-texte{
+  font-family:'Crimson Pro',serif;
+  font-size:13px;color:rgba(255,255,255,0.6);line-height:1.5;
+}
+
+.pilier-chiffres{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  margin-top:20px;
+}
+.pilier-chiffre{
+  background:rgba(0,35,149,0.2);
+  border:1px solid rgba(0,35,149,0.3);
+  padding:14px;text-align:center;
+}
+.pilier-chiffre .val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:32px;color:var(--rouge);line-height:1;
+}
+.pilier-chiffre .lbl{
+  font-size:10px;color:rgba(255,255,255,0.45);
+  letter-spacing:0.08em;margin-top:4px;line-height:1.3;
+}
+
+/* ── CITATION CONSTITUTIONNELLE ── */
+#constitution{
+  background:rgba(201,168,76,0.05);
+  border-top:1px solid rgba(201,168,76,0.15);
+  border-bottom:1px solid rgba(201,168,76,0.15);
+  text-align:center;
+  padding:60px 40px;
+}
+.constit-guillemet{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:80px;line-height:0.6;
+  color:rgba(201,168,76,0.2);
+}
+.constit-texte{
+  font-family:'Crimson Pro',serif;
+  font-size:clamp(18px,3vw,26px);
+  font-style:italic;
+  color:rgba(255,255,255,0.85);
+  line-height:1.6;
+  max-width:740px;
+  margin:0 auto 16px;
+}
+.constit-source{
+  font-size:11px;letter-spacing:0.15em;
+  color:var(--or);text-transform:uppercase;
+}
+
+/* ── CHIFFRES CLÉS ── */
+#chiffres{background:var(--noir);}
+.chiffres-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:2px;
+}
+.chiffre-bloc{
+  background:rgba(255,255,255,0.03);
+  border:1px solid rgba(255,255,255,0.06);
+  padding:32px 24px;
+  text-align:center;
+  transition:background 0.3s;
+}
+.chiffre-bloc:hover{background:rgba(0,35,149,0.15);}
+.chiffre-val{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:52px;line-height:1;
+  color:var(--rouge);margin-bottom:8px;
+}
+.chiffre-val.bleu{color:var(--bleu);}
+.chiffre-val.or{color:var(--or);}
+.chiffre-lbl{
+  font-size:12px;color:rgba(255,255,255,0.5);
+  letter-spacing:0.06em;line-height:1.4;
+}
+
+/* ── PROGRAMME COMPLET ── */
+#programme{
+  background:rgba(255,255,255,0.02);
+  border-top:1px solid rgba(255,255,255,0.06);
+}
+.programme-accord{margin-bottom:2px;}
+.programme-titre{
+  width:100%;background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.07);
+  padding:18px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;transition:background 0.2s;
+  color:white;text-align:left;
+}
+.programme-titre:hover{background:rgba(255,255,255,0.07);}
+.programme-titre h3{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:18px;letter-spacing:0.08em;
+}
+.programme-titre .num{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;color:var(--or);
+  letter-spacing:0.1em;margin-right:16px;
+}
+.programme-titre .arrow{
+  font-size:18px;
+  transition:transform 0.3s;
+  color:var(--or);
+}
+.programme-titre.open .arrow{transform:rotate(180deg);}
+.programme-body{
+  display:none;
+  background:rgba(255,255,255,0.02);
+  border:1px solid rgba(255,255,255,0.06);
+  border-top:none;
+  padding:28px 24px;
+}
+.programme-body.open{display:block;}
+.programme-body p{
+  font-family:'Crimson Pro',serif;
+  font-size:15px;color:rgba(255,255,255,0.7);
+  line-height:1.7;margin-bottom:14px;
+}
+.programme-body strong{color:white;}
+.programme-body ul{
+  margin:10px 0 16px 20px;
+  font-family:'Crimson Pro',serif;
+  font-size:14px;color:rgba(255,255,255,0.65);
+  line-height:1.7;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:rgba(0,0,0,0.4);
+  border-top:1px solid rgba(255,255,255,0.08);
+  padding:48px 40px 32px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:40px;margin-bottom:40px;
+}
+@media(max-width:768px){.footer-grid{grid-template-columns:1fr;}}
+.footer-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:24px;letter-spacing:0.15em;
+  color:white;margin-bottom:12px;
+}
+.footer-desc{
+  font-family:'Crimson Pro',serif;
+  font-size:13px;color:rgba(255,255,255,0.4);
+  line-height:1.6;max-width:320px;
+}
+.footer-col h4{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:13px;letter-spacing:0.15em;
+  color:var(--or);margin-bottom:14px;
+}
+.footer-col ul{list-style:none;}
+.footer-col ul li{
+  margin-bottom:8px;
+  font-size:13px;color:rgba(255,255,255,0.45);
+}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding-top:20px;
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-bottom p{
+  font-size:11px;color:rgba(255,255,255,0.25);
+  letter-spacing:0.06em;
+}
+.triband-footer{
+  display:flex;height:4px;margin-bottom:2px;
+}
+.triband-footer span{flex:1;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px);}
+  to{opacity:1;transform:translateY(0);}
+}
+.fade-in{
+  opacity:0;transform:translateY(20px);
+  transition:opacity 0.6s ease,transform 0.6s ease;
+}
+.fade-in.visible{opacity:1;transform:translateY(0);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  nav{padding:0 20px;}
+  .nav-links{display:none;}
+  section{padding:60px 20px;}
+  .hero{padding:100px 20px 60px;}
+  .hero-stats{gap:20px;}
+  .constats-grid{grid-template-columns:1fr;}
+  .chiffres-grid{grid-template-columns:repeat(2,1fr);}
+  footer{padding:40px 20px 24px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-embleme">PET</div>
+    <div class="nav-nom">Parti de l'Équité Territoriale</div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#constats">Le constat</a></li>
+    <li><a href="#mesures">Nos mesures</a></li>
+    <li><a href="#chiffres">Chiffres clés</a></li>
+    <li><a href="#programme">Programme</a></li>
+    <li><a href="#constitution" class="nav-cta">Voter PET</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="triband-hero"><span class="b"></span><span class="w"></span><span class="r"></span></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Élections Législatives · Groupe PLET</div>
+    <h1>
+      LA FRANCE<br>
+      À <span class="rouge">DEUX</span><br>
+      VITESSES<br>
+      <span class="or">ÇA SUFFIT.</span>
+    </h1>
+    <p class="hero-sous">
+      « Comment expliquer qu'en France, pays des Droits de l'Homme, un habitant d'un village isolé doit parcourir des dizaines de kilomètres pour accéder à un médecin, tandis qu'en ville tout semble à portée de main ? »
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="chiffre rouge">×4</div>
+        <div class="label">Distance soins spécialisés en rural</div>
+      </div>
+      <div class="hero-stat">
+        <div class="chiffre bleu">6M</div>
+        <div class="label">Français sans médecin traitant</div>
+      </div>
+      <div class="hero-stat">
+        <div class="chiffre or">5Mds</div>
+        <div class="label">Notre plan d'investissement</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#mesures" class="btn btn-primary">Découvrir notre programme</a>
+      <a href="#chiffres" class="btn btn-secondary">Les chiffres qui accusent</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONSTATS -->
+<section id="constats">
+  <div class="section-label">Le constat</div>
+  <h2 class="section-title">Une République à deux vitesses</h2>
+  <p class="section-sub">Les inégalités territoriales ne sont pas une fatalité. Elles sont le résultat de décennies de désengagement de l'État des territoires ruraux.</p>
+
+  <div class="constats-grid">
+    <div class="constat-card rouge fade-in">
+      <div class="card-icon">🏥</div>
+      <div class="card-titre">Déserts Médicaux</div>
+      <div class="card-texte">Un habitant rural parcourt en moyenne <strong>4 fois plus de distance</strong> qu'un citadin pour accéder à des soins spécialisés. Plus de 6 millions de Français n'ont pas de médecin traitant.</div>
+      <div class="card-stat">× 4</div>
+    </div>
+    <div class="constat-card or fade-in">
+      <div class="card-icon">🎓</div>
+      <div class="card-titre">Fracture Éducative</div>
+      <div class="card-texte">L'art. L.111-1 du Code de l'éducation garantit l'égalité scolaire. Pourtant, la distance, les transports et le sous-dimensionnement des établissements ruraux font de cette promesse <strong>une inégalité de fait</strong>.</div>
+      <div class="card-stat or">Droit bafoué</div>
+    </div>
+    <div class="constat-card bleu fade-in">
+      <div class="card-icon">📉</div>
+      <div class="card-titre">Exode des Jeunes</div>
+      <div class="card-texte">Des territoires entiers se vident de leurs forces vives. Le chômage des jeunes dépasse de <strong>5 points</strong> la moyenne nationale dans certains bassins ruraux.</div>
+      <div class="card-stat bleu">+5 pts</div>
+    </div>
+    <div class="constat-card vert fade-in">
+      <div class="card-icon">🌐</div>
+      <div class="card-titre">Fracture Numérique</div>
+      <div class="card-texte">13 millions de Français en situation d'illectronisme. La numérisation des services publics aggrave l'exclusion des ruraux les plus fragiles — personnes âgées, ouvriers, habitants isolés.</div>
+      <div class="card-stat" style="color:#2ecc71">13M</div>
+    </div>
+  </div>
+</section>
+
+<!-- CITATION CONSTITUTIONNELLE -->
+<section id="constitution">
+  <div class="constit-guillemet">❝</div>
+  <p class="constit-texte">
+    « La loi garantit à tous les citoyens l'égalité des droits et des chances devant l'accès à l'instruction, au travail et aux fonctions publiques. »
+  </p>
+  <div class="constit-source">Préambule de la Constitution de 1946 — Une promesse que nous nous engageons à rendre réelle.</div>
+</section>
+
+<!-- MESURES / PILIERS -->
+<section id="mesures">
+  <div class="section-label">Nos 3 piliers fondamentaux</div>
+  <h2 class="section-title">La Loi sur l'Équité Territoriale</h2>
+  <p class="section-sub">Trois mesures concrètes, inscrites dans la loi, pour mettre fin à la France à deux vitesses.</p>
+
+  <div class="piliers-tabs">
+    <div class="tab active" onclick="showPilier(1)">🏥 Pilier 1 — Santé</div>
+    <div class="tab" onclick="showPilier(2)">🏛️ Pilier 2 — Présence</div>
+    <div class="tab" onclick="showPilier(3)">🚌 Pilier 3 — Désenclavement</div>
+  </div>
+
+  <!-- Pilier 1 -->
+  <div class="pilier-content active" id="pilier-1">
+    <div>
+      <div class="pilier-numero">01</div>
+      <div class="pilier-tag">Pilier 1 · Garantie 30 minutes</div>
+      <h3 class="pilier-titre">SANTÉ — <span>Proximité Médicale</span></h3>
+      <p class="pilier-desc">
+        Inscrire dans la loi l'obligation de garantir l'accès à des soins de premier recours à <strong>moins de 30 minutes</strong> pour chaque citoyen français, où qu'il vive. L'accès aux soins n'est pas un privilège urbain — c'est un droit constitutionnel.
+      </p>
+      <div class="pilier-citation">
+        « L'accès aux soins n'est pas un privilège urbain. C'est un droit constitutionnel que notre parti s'engage à rendre réel, partout, pour tous. »
+      </div>
+      <div class="pilier-chiffres">
+        <div class="pilier-chiffre"><div class="val">×4</div><div class="lbl">Distance soins spécialisés</div></div>
+        <div class="pilier-chiffre"><div class="val">6M</div><div class="lbl">Français sans médecin traitant</div></div>
+        <div class="pilier-chiffre"><div class="val">63%</div><div class="lbl">Bassins ruraux en manque de généralistes</div></div>
+        <div class="pilier-chiffre"><div class="val">2,2</div><div class="lbl">Ans d'espérance de vie en moins pour un homme rural</div></div>
+      </div>
+    </div>
+    <div class="sous-mesures">
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Nouveau statut de médecin territorial</div>
+        <div class="sous-mesure-texte">Exonération fiscale partielle, prise en charge des charges sociales pendant 5 ans et prime d'installation pour les médecins s'installant en zone sous-dotée. Objectif : 6 000 généralistes supplémentaires.</div>
+      </div>
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Maisons de santé pluridisciplinaires</div>
+        <div class="sous-mesure-texte">Financement public de maisons de santé regroupant médecins, infirmiers, kinésithérapeutes et pharmaciens dans chaque bassin de vie rural.</div>
+      </div>
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Télémédecine de proximité</div>
+        <div class="sous-mesure-texte">Déploiement de cabines de téléconsultation dans les mairies et pharmacies rurales, avec accès à un médecin à distance en moins de 15 minutes pour les actes non urgents.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pilier 2 -->
+  <div class="pilier-content" id="pilier-2">
+    <div>
+      <div class="pilier-numero">02</div>
+      <div class="pilier-tag">Pilier 2 · Pacte de Service Public</div>
+      <h3 class="pilier-titre">PRÉSENCE — <span>Service Public Physique</span></h3>
+      <p class="pilier-desc">
+        Financer la réouverture et le maintien d'un <strong>guichet polyvalent type France Services</strong> dans chaque chef-lieu de canton. L'État doit être présent physiquement sur tout le territoire, sans condition de connexion internet.
+      </p>
+      <div class="pilier-citation">
+        « La République ne peut pas exister uniquement en ligne. Un État qui abandonne ses administrés derrière un écran n'est plus un État républicain. »
+      </div>
+      <div class="pilier-chiffres">
+        <div class="pilier-chiffre"><div class="val">13M</div><div class="lbl">Français en situation d'illectronisme</div></div>
+        <div class="pilier-chiffre"><div class="val">30%</div><div class="lbl">Services publics ruraux fermés en 20 ans</div></div>
+        <div class="pilier-chiffre"><div class="val">40km</div><div class="lbl">Distance moyenne démarche admin. rurale</div></div>
+        <div class="pilier-chiffre"><div class="val">9</div><div class="lbl">Organismes accessibles en un seul guichet</div></div>
+      </div>
+    </div>
+    <div class="sous-mesures">
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Guichet polyvalent France Services</div>
+        <div class="sous-mesure-texte">Un espace unique dans chaque chef-lieu de canton pour accomplir toutes démarches : CAF, CPAM, Pôle Emploi, impôts, La Poste, préfecture, mairie — un seul endroit, un seul déplacement.</div>
+      </div>
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Agent public dédié et formé</div>
+        <div class="sous-mesure-texte">Chaque guichet sera doté d'un agent qualifié pour accompagner chaque citoyen dans ses démarches, quelles qu'elles soient. L'humain au cœur du service public.</div>
+      </div>
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Service public itinérant</div>
+        <div class="sous-mesure-texte">Des agents qui se déplacent régulièrement dans les communes les plus isolées, pour apporter l'administration directement aux citoyens qui ne peuvent pas se déplacer.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pilier 3 -->
+  <div class="pilier-content" id="pilier-3">
+    <div>
+      <div class="pilier-numero">03</div>
+      <div class="pilier-tag">Pilier 3 · Plan 5 milliards €</div>
+      <h3 class="pilier-titre">DÉSENCLAVEMENT — <span>Mobilité & Connectivité</span></h3>
+      <p class="pilier-desc">
+        Un plan d'investissement de <strong>5 milliards d'euros</strong> pour le développement des transports collectifs à la demande et le déploiement accéléré du Très Haut Débit. Un citoyen immobile et déconnecté n'est pas un citoyen libre.
+      </p>
+      <div class="pilier-citation">
+        « Désenclaver nos territoires, ce n'est pas un luxe. C'est une condition sine qua non de l'égalité républicaine. »
+      </div>
+      <div class="pilier-chiffres">
+        <div class="pilier-chiffre"><div class="val">4/5</div><div class="lbl">Déplacements en voiture en zone rurale</div></div>
+        <div class="pilier-chiffre"><div class="val">40%</div><div class="lbl">Émissions CO₂ transport pour 33% de la population</div></div>
+        <div class="pilier-chiffre"><div class="val">60min</div><div class="lbl">Par jour dans les transports pour un rural</div></div>
+        <div class="pilier-chiffre"><div class="val">2027</div><div class="lbl">Objectif 100% Très Haut Débit</div></div>
+      </div>
+    </div>
+    <div class="sous-mesures">
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Transports à la demande — 2 Mds €</div>
+        <div class="sous-mesure-texte">Des minibus réservables par téléphone ou application, adaptés aux besoins réels des habitants ruraux sans voiture : personnes âgées, jeunes, précaires.</div>
+      </div>
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Petites lignes ferroviaires — 1,5 Md €</div>
+        <div class="sous-mesure-texte">Remise en état des petites lignes abandonnées ou dégradées, liens essentiels entre territoires ruraux et grandes agglomérations pour les travailleurs et les étudiants.</div>
+      </div>
+      <div class="sous-mesure">
+        <div class="sous-mesure-titre">Très Haut Débit pour tous — 1,5 Md €</div>
+        <div class="sous-mesure-texte">Déploiement accéléré de la fibre optique pour connecter 100% des foyers français d'ici 2027. Le numérique est un droit, pas un privilège urbain.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHIFFRES CLÉS -->
+<section id="chiffres">
+  <div class="section-label">Les chiffres qui accusent</div>
+  <h2 class="section-title">L'inégalité en données</h2>
+  <p class="section-sub">Des chiffres officiels (INSEE, Sénat, IRDES) qui prouvent l'urgence d'agir.</p>
+  <div class="chiffres-grid">
+    <div class="chiffre-bloc fade-in"><div class="chiffre-val">×4</div><div class="chiffre-lbl">Distance soins spécialisés en zone rurale</div></div>
+    <div class="chiffre-bloc fade-in"><div class="chiffre-val bleu">6M</div><div class="chiffre-lbl">Français sans médecin traitant</div></div>
+    <div class="chiffre-bloc fade-in"><div class="chiffre-val">+5</div><div class="chiffre-lbl">Points de chômage jeunes en bassin rural</div></div>
+    <div class="chiffre-bloc fade-in"><div class="chiffre-val or">13M</div><div class="chiffre-lbl">Français en situation d'illectronisme</div></div>
+    <div class="chiffre-bloc fade-in"><div class="chiffre-val">63%</div><div class="chiffre-lbl">Bassins ruraux en manque de généralistes</div></div>
+    <div class="chiffre-bloc fade-in"><div class="chiffre-val bleu">2,2</div><div class="chiffre-lbl">Ans d'espérance de vie en moins pour un homme rural</div></div>
+    <div class="chiffre-bloc fade-in"><div class="chiffre-val">30%</div><div class="chiffre-lbl">Services publics ruraux fermés en 20 ans</div></div>
+    <div class="chiffre-bloc fade-in"><div class="chiffre-val or">40%</div><div class="chiffre-lbl">Émissions CO₂ transport pour 33% de la population</div></div>
+  </div>
+</section>
+
+<!-- PROGRAMME ACCORDÉON -->
+<section id="programme">
+  <div class="section-label">Programme complet</div>
+  <h2 class="section-title">Notre engagement détaillé</h2>
+  <p class="section-sub">Cliquez sur chaque mesure pour en savoir plus.</p>
+
+  <div class="programme-accord">
+    <button class="programme-titre" onclick="toggleAccord(this)">
+      <span><span class="num">PILIER 1</span>Santé — Droit à la Proximité Médicale (Garantie 30 Minutes)</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="programme-body">
+      <p>Nous allons inscrire dans la loi l'obligation de garantir l'accès à un service de soins de premier recours à <strong>moins de 30 minutes</strong> pour tous. Cette garantie repose sur trois leviers :</p>
+      <ul>
+        <li><strong>Nouveau statut de médecin territorial</strong> : exonération fiscale, prise en charge des charges sociales 5 ans, prime d'installation.</li>
+        <li><strong>Maisons de santé pluridisciplinaires</strong> : financement public dans chaque bassin de vie rural.</li>
+        <li><strong>Télémédecine de proximité</strong> : cabines de téléconsultation dans les mairies et pharmacies rurales.</li>
+      </ul>
+      <p>Rappelons que <strong>63 % des bassins de vie ruraux</strong> manquent de généralistes et que plus de la moitié des médecins ruraux ont plus de 55 ans : l'urgence est totale.</p>
+    </div>
+  </div>
+
+  <div class="programme-accord">
+    <button class="programme-titre" onclick="toggleAccord(this)">
+      <span><span class="num">PILIER 2</span>Présence — Pacte de Service Public Physique</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="programme-body">
+      <p>La fermeture progressive des services publics ruraux a créé un sentiment d'<strong>abandon de l'État</strong>. Notre parti s'engage à financer la réouverture d'un guichet polyvalent dans chaque chef-lieu de canton.</p>
+      <ul>
+        <li><strong>9 organismes accessibles</strong> en un seul endroit : CAF, CPAM, Pôle Emploi, impôts, La Poste, préfecture, CARSAT, MSA, mairie.</li>
+        <li><strong>Agent public dédié</strong> pour accompagner chaque citoyen, sans internet nécessaire.</li>
+        <li><strong>Service itinérant</strong> pour les communes les plus isolées.</li>
+      </ul>
+      <p><strong>13 millions de Français</strong> sont en situation d'illectronisme — la numérisation ne peut pas être la seule réponse de l'État.</p>
+    </div>
+  </div>
+
+  <div class="programme-accord">
+    <button class="programme-titre" onclick="toggleAccord(this)">
+      <span><span class="num">PILIER 3</span>Désenclavement — Plan Mobilité & Connectivité 5 Milliards €</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="programme-body">
+      <p>Un plan d'investissement de <strong>5 milliards d'euros</strong> sur 3 ans, articulé autour de deux axes stratégiques :</p>
+      <ul>
+        <li><strong>Transports collectifs à la demande (2 Mds €)</strong> : minibus réservables adaptés aux zones peu denses.</li>
+        <li><strong>Remise en état des petites lignes ferroviaires (1,5 Md €)</strong> : liens essentiels entre rural et urbain.</li>
+        <li><strong>Très Haut Débit pour tous d'ici 2027 (1,5 Md €)</strong> : 100% des foyers français connectés.</li>
+      </ul>
+      <p>Les ménages ruraux concentrent <strong>40% des émissions CO₂</strong> liées aux transports pour 33% de la population. Agir pour la mobilité rurale, c'est aussi agir pour le climat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="triband-footer">
+    <span style="background:var(--bleu)"></span>
+    <span style="background:white"></span>
+    <span style="background:var(--rouge)"></span>
+  </div>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">Parti de l'Équité Territoriale</div>
+      <p class="footer-desc">Liberté · Égalité · Proximité. Notre combat : mettre fin à la France à deux vitesses et garantir l'égalité réelle pour chaque citoyen, où qu'il vive sur le territoire national.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li>Le constat</li>
+        <li>Nos 3 piliers</li>
+        <li>Chiffres clés</li>
+        <li>Programme complet</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li>pet-egalite-territoriale.fr</li>
+        <li>contact@pet-france.fr</li>
+        <li>Liberté · Égalité · Proximité</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Parti de l'Équité Territoriale (PET) · Document réalisé dans le cadre du projet scolaire EMC · Tous droits réservés</p>
+    <p>Loi sur l'Équité Territoriale (PLET) · Votez PET</p>
+  </div>
+</footer>
+
+<script>
+// Tabs piliers
+function showPilier(n){
+  document.querySelectorAll('.pilier-content').forEach(el=>el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el=>el.classList.remove('active'));
+  document.getElementById('pilier-'+n).classList.add('active');
+  document.querySelectorAll('.tab')[n-1].classList.add('active');
+}
+
+// Accordéon programme
+function toggleAccord(btn){
+  const body=btn.nextElementSibling;
+  const isOpen=body.classList.contains('open');
+  document.querySelectorAll('.programme-body').forEach(b=>b.classList.remove('open'));
+  document.querySelectorAll('.programme-titre').forEach(b=>b.classList.remove('open'));
+  if(!isOpen){body.classList.add('open');btn.classList.add('open');}
+}
+
+// Scroll animations
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});
+},{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// Navbar scroll effect
+window.addEventListener('scroll',()=>{
+  const nav=document.querySelector('nav');
+  nav.style.background=window.scrollY>50?'rgba(8,12,24,0.98)':'rgba(8,12,24,0.92)';
+});
+</script>
+</body>
+</html>
